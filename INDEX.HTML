@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem E-Library Kolej ATX</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: #f5f7fb;
+            color: #1a202c;
+        }
+        header {
+            background: #1b4b72;
+            color: #fff;
+            padding: 20px 30px;
+            text-align: center;
+        }
+        main {
+            max-width: 1100px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        section {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,.08);
+            margin-bottom: 30px;
+            padding: 25px;
+        }
+        h2 {
+            margin-top: 0;
+            color: #1b4b72;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 18px;
+            margin-bottom: 18px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: bold;
+        }
+        input[type="text"], input[type="email"], input[type="tel"], input[type="date"], input[type="time"] {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #cbd5e0;
+            border-radius: 6px;
+            box-sizing: border-box;
+        }
+        .button-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        button {
+            cursor: pointer;
+            padding: 11px 18px;
+            border: none;
+            border-radius: 6px;
+            color: #fff;
+            background: #1b4b72;
+            font-weight: bold;
+        }
+        button.secondary {
+            background: #4a5568;
+        }
+        button.danger {
+            background: #c53030;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 18px;
+        }
+        th, td {
+            border: 1px solid #e2e8f0;
+            padding: 12px 14px;
+            text-align: left;
+        }
+        th {
+            background: #edf2f7;
+        }
+        tr:hover {
+            background: #f7fafc;
+        }
+        .note {
+            background: #e8f4ff;
+            border-left: 4px solid #1b4b72;
+            padding: 14px 18px;
+            margin-bottom: 20px;
+        }
+        @media print {
+            body { background: #fff; }
+            header, button, .button-row { display: none !important; }
+            section { box-shadow: none; border: none; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Sistem E-Library Kolej ATX</h1>
+        <p>Pengurusan Pendaftaran Pengguna Baru dan Tempahan Bilik Perpustakaan</p>
+    </header>
+    <main>
+        <section>
+            <div class="note">
+                <strong>Arahan:</strong> Lengkapkan borang pendaftaran pengguna baru dan tempahan bilik. Anda boleh tambah, kemaskini, dan padam rekod.
+            </div>
+            <h2>1. Pendaftaran Pengguna Baru</h2>
+            <div class="form-grid">
+                <div>
+                    <label for="namaPemohon">Nama Pemohon</label>
+                    <input id="namaPemohon" type="text" placeholder="Nama penuh" />
+                </div>
+                <div>
+                    <label for="noMatrik">Nombor Matrik Pelajar/Pensyarah</label>
+                    <input id="noMatrik" type="text" placeholder="Contoh: A123456" />
+                </div>
+                <div>
+                    <label for="emailPemohon">Email</label>
+                    <input id="emailPemohon" type="email" placeholder="contoh@mail.com" />
+                </div>
+                <div>
+                    <label for="telefonPemohon">No Telefon</label>
+                    <input id="telefonPemohon" type="tel" placeholder="012-3456789" />
+                </div>
+            </div>
+            <div class="button-row">
+                <button id="tambahPenggunaBtn">Tambah</button>
+                <button id="kemaskiniPenggunaBtn" class="secondary" disabled>Kemaskini</button>
+                <button id="padamPenggunaBtn" class="danger" disabled>Padam</button>
+                <button id="cetakPenggunaBtn" class="secondary">Cetak Halaman Pendaftaran</button>
+            </div>
+            <table id="penggunaTable">
+                <thead>
+                    <tr>
+                        <th>Nama</th>
+                        <th>No Matrik</th>
+                        <th>Email</th>
+                        <th>No Telefon</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+        <section>
+            <h2>2. Tempahan Bilik</h2>
+            <div class="form-grid">
+                <div>
+                    <label for="tarikhTempahan">Tarikh Tempahan</label>
+                    <input id="tarikhTempahan" type="date" />
+                </div>
+                <div>
+                    <label for="masaMula">Masa Mula</label>
+                    <input id="masaMula" type="time" />
+                </div>
+                <div>
+                    <label for="masaTamat">Masa Tamat</label>
+                    <input id="masaTamat" type="time" />
+                </div>
+            </div>
+            <div class="button-row">
+                <button id="tambahTempahanBtn">Tambah</button>
+                <button id="kemaskiniTempahanBtn" class="secondary" disabled>Kemaskini</button>
+                <button id="padamTempahanBtn" class="danger" disabled>Padam</button>
+                <button id="cetakTempahanBtn" class="secondary">Cetak Halaman Tempahan</button>
+            </div>
+            <table id="tempahanTable">
+                <thead>
+                    <tr>
+                        <th>Tarikh</th>
+                        <th>Masa Mula</th>
+                        <th>Masa Tamat</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        const penggunaData = [];
+        const tempahanData = [];
+        let selectedPenggunaIndex = null;
+        let selectedTempahanIndex = null;
+
+        const namaPemohon = document.getElementById('namaPemohon');
+        const noMatrik = document.getElementById('noMatrik');
+        const emailPemohon = document.getElementById('emailPemohon');
+        const telefonPemohon = document.getElementById('telefonPemohon');
+        const tarikhTempahan = document.getElementById('tarikhTempahan');
+        const masaMula = document.getElementById('masaMula');
+        const masaTamat = document.getElementById('masaTamat');
+
+        const tambahPenggunaBtn = document.getElementById('tambahPenggunaBtn');
+        const kemaskiniPenggunaBtn = document.getElementById('kemaskiniPenggunaBtn');
+        const padamPenggunaBtn = document.getElementById('padamPenggunaBtn');
+        const cetakPenggunaBtn = document.getElementById('cetakPenggunaBtn');
+        const tambahTempahanBtn = document.getElementById('tambahTempahanBtn');
+        const kemaskiniTempahanBtn = document.getElementById('kemaskiniTempahanBtn');
+        const padamTempahanBtn = document.getElementById('padamTempahanBtn');
+        const cetakTempahanBtn = document.getElementById('cetakTempahanBtn');
+
+        const penggunaTableBody = document.querySelector('#penggunaTable tbody');
+        const tempahanTableBody = document.querySelector('#tempahanTable tbody');
+
+        function refreshPenggunaTable() {
+            penggunaTableBody.innerHTML = '';
+            penggunaData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.nama}</td>
+                    <td>${item.matrik}</td>
+                    <td>${item.email}</td>
+                    <td>${item.telefon}</td>
+                `;
+                row.addEventListener('click', () => pilihPengguna(index));
+                penggunaTableBody.appendChild(row);
+            });
+        }
+
+        function refreshTempahanTable() {
+            tempahanTableBody.innerHTML = '';
+            tempahanData.forEach((item, index) => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${item.tarikh}</td>
+                    <td>${item.mula}</td>
+                    <td>${item.tamat}</td>
+                `;
+                row.addEventListener('click', () => pilihTempahan(index));
+                tempahanTableBody.appendChild(row);
+            });
+        }
+
+        function clearPenggunaForm() {
+            namaPemohon.value = '';
+            noMatrik.value = '';
+            emailPemohon.value = '';
+            telefonPemohon.value = '';
+            selectedPenggunaIndex = null;
+            kemaskiniPenggunaBtn.disabled = true;
+            padamPenggunaBtn.disabled = true;
+        }
+
+        function clearTempahanForm() {
+            tarikhTempahan.value = '';
+            masaMula.value = '';
+            masaTamat.value = '';
+            selectedTempahanIndex = null;
+            kemaskiniTempahanBtn.disabled = true;
+            padamTempahanBtn.disabled = true;
+        }
+
+        function pilihPengguna(index) {
+            const user = penggunaData[index];
+            namaPemohon.value = user.nama;
+            noMatrik.value = user.matrik;
+            emailPemohon.value = user.email;
+            telefonPemohon.value = user.telefon;
+            selectedPenggunaIndex = index;
+            kemaskiniPenggunaBtn.disabled = false;
+            padamPenggunaBtn.disabled = false;
+        }
+
+        function pilihTempahan(index) {
+            const booking = tempahanData[index];
+            tarikhTempahan.value = booking.tarikh;
+            masaMula.value = booking.mula;
+            masaTamat.value = booking.tamat;
+            selectedTempahanIndex = index;
+            kemaskiniTempahanBtn.disabled = false;
+            padamTempahanBtn.disabled = false;
+        }
+
+        tambahPenggunaBtn.addEventListener('click', () => {
+            if (!namaPemohon.value || !noMatrik.value || !emailPemohon.value || !telefonPemohon.value) {
+                alert('Sila isi semua maklumat pengguna.');
+                return;
+            }
+            penggunaData.push({
+                nama: namaPemohon.value,
+                matrik: noMatrik.value,
+                email: emailPemohon.value,
+                telefon: telefonPemohon.value
+            });
+            refreshPenggunaTable();
+            clearPenggunaForm();
+        });
+
+        kemaskiniPenggunaBtn.addEventListener('click', () => {
+            if (selectedPenggunaIndex === null) return;
+            penggunaData[selectedPenggunaIndex] = {
+                nama: namaPemohon.value,
+                matrik: noMatrik.value,
+                email: emailPemohon.value,
+                telefon: telefonPemohon.value
+            };
+            refreshPenggunaTable();
+            clearPenggunaForm();
+        });
+
+        padamPenggunaBtn.addEventListener('click', () => {
+            if (selectedPenggunaIndex === null) return;
+            penggunaData.splice(selectedPenggunaIndex, 1);
+            refreshPenggunaTable();
+            clearPenggunaForm();
+        });
+
+        tambahTempahanBtn.addEventListener('click', () => {
+            if (!tarikhTempahan.value || !masaMula.value || !masaTamat.value) {
+                alert('Sila isi semua maklumat tempahan bilik.');
+                return;
+            }
+            if (masaTamat.value <= masaMula.value) {
+                alert('Masa tamat mesti lebih lewat dari masa mula.');
+                return;
+            }
+            tempahanData.push({
+                tarikh: tarikhTempahan.value,
+                mula: masaMula.value,
+                tamat: masaTamat.value
+            });
+            refreshTempahanTable();
+            clearTempahanForm();
+        });
+
+        kemaskiniTempahanBtn.addEventListener('click', () => {
+            if (selectedTempahanIndex === null) return;
+            tempahanData[selectedTempahanIndex] = {
+                tarikh: tarikhTempahan.value,
+                mula: masaMula.value,
+                tamat: masaTamat.value
+            };
+            refreshTempahanTable();
+            clearTempahanForm();
+        });
+
+        padamTempahanBtn.addEventListener('click', () => {
+            if (selectedTempahanIndex === null) return;
+            tempahanData.splice(selectedTempahanIndex, 1);
+            refreshTempahanTable();
+            clearTempahanForm();
+        });
+
+        cetakPenggunaBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        cetakTempahanBtn.addEventListener('click', () => {
+            window.print();
+        });
+
+        refreshPenggunaTable();
+        refreshTempahanTable();
+    </script>
+</body>
+</html>
